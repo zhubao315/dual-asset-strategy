@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双资产投资策略 — 改变世界与不被世界改变的攻守之道</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Industrial Anchor - Monospace + Dark + Signal Green */
+        :root {
+            --bg-primary: #0B0C0A;
+            --bg-secondary: #151714;
+            --bg-tertiary: #1C1F1A;
+            --text-primary: #E8E8E8;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --accent-green: #00E676;
+            --accent-amber: #FFB800;
+            --accent-cyan: #00D4FF;
+            --border: #2D322C;
+            --border-light: #3D423B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'JetBrains Mono', monospace;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(11, 12, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-green);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 0%, transparent 49.5%, var(--border) 49.5%, var(--border) 50.5%, transparent 50.5%),
+                linear-gradient(0deg, transparent 0%, transparent 49.5%, var(--border) 49.5%, var(--border) 50.5%, transparent 50.5%);
+            background-size: 80px 80px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 4px 12px;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-green);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-amber);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        /* Strategy Section */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .strategy-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .strategy-card:hover {
+            border-color: var(--accent-green);
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-green);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .strategy-card:hover::before {
+            opacity: 1;
+        }
+
+        .strategy-card.tech::before {
+            background: var(--accent-cyan);
+        }
+
+        .strategy-card.gold::before {
+            background: var(--accent-amber);
+        }
+
+        .card-percentage {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--accent-green);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .strategy-card.tech .card-percentage {
+            color: var(--accent-cyan);
+        }
+
+        .strategy-card.gold .card-percentage {
+            color: var(--accent-amber);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .card-tickers {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ticker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        /* Backtest Section */
+        .backtest-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        .backtest-table th {
+            text-align: left;
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .backtest-table td {
+            padding: 16px 24px;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .backtest-table tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        .backtest-table .highlight-row td {
+            background: rgba(0, 230, 118, 0.05);
+            border-color: var(--accent-green);
+        }
+
+        .positive {
+            color: var(--accent-green);
+        }
+
+        .negative {
+            color: #FF3B30;
+        }
+
+        /* Rules Section */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .rule-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 32px;
+        }
+
+        .rule-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .rule-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .rule-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .rule-threshold {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent-amber);
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 160px 0;
+        }
+
+        .cta-title {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bg-primary);
+            background: var(--accent-green);
+            padding: 16px 48px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #00FF88;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .backtest-table {
+                font-size: 12px;
+            }
+
+            .backtest-table th,
+            .backtest-table td {
+                padding: 12px 16px;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">DUAL<span>ASSET</span></div>
+            <nav>
+                <a href="#strategy">策略</a>
+                <a href="#backtest">回测</a>
+                <a href="#rules">规则</a>
+                <a href="#cta">开始</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-tag">H-030 · 2016-2026 回测验证</div>
+            <h1>
+                改变世界<br>
+                <span class="highlight">与</span>不被世界改变
+            </h1>
+            <p class="hero-subtitle">
+                一个简单却强大的投资框架：同时持有创新资产与避险资产，在获取增长的同时对冲系统性风险。
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">16.21%</div>
+                    <div class="stat-label">年化收益</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">1.039</div>
+                    <div class="stat-label">夏普比率</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">23.08%</div>
+                    <div class="stat-label">最大回撤</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10年</div>
+                    <div class="stat-label">回测周期</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 01. 目标配置</div>
+                <h2 class="section-title">50 / 40 / 10</h2>
+            </div>
+            <div class="strategy-grid">
+                <div class="strategy-card tech">
+                    <div class="card-percentage">50%</div>
+                    <h3 class="card-title">改变世界</h3>
+                    <p class="card-desc">捕捉人类文明进步的β收益。科技股代表创新、增长、未来。</p>
+                    <div class="card-tickers">
+                        <span class="ticker">QQQ</span>
+                        <span class="ticker">513180</span>
+                        <span class="ticker">SMCH</span>
+                    </div>
+                </div>
+                <div class="strategy-card gold">
+                    <div class="card-percentage">40%</div>
+                    <h3 class="card-title">不被世界改变</h3>
+                    <p class="card-desc">穿越周期的锚。黄金代表恒久、稀缺、避险。</p>
+                    <div class="card-tickers">
+                        <span class="ticker">GLD</span>
+                        <span class="ticker">518880</span>
+                        <span class="ticker">Au99.99</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="card-percentage">10%</div>
+                    <h3 class="card-title">现金储备</h3>
+                    <p class="card-desc">期权价值。用于再平衡和抄底的弹药库。</p>
+                    <div class="card-tickers">
+                        <span class="ticker">货基</span>
+                        <span class="ticker">国债逆回购</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="backtest">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 02. 回测数据</div>
+                <h2 class="section-title">10年真实市场验证</h2>
+            </div>
+            <table class="backtest-table">
+                <thead>
+                    <tr>
+                        <th>策略</th>
+                        <th>年化收益</th>
+                        <th>最大回撤</th>
+                        <th>夏普比率</th>
+                        <th>波动率</th>
+                        <th>胜率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>纯科技股 (QQQ)</td>
+                        <td class="positive">+19.5%</td>
+                        <td class="negative">-35.2%</td>
+                        <td>0.78</td>
+                        <td>25.6%</td>
+                        <td>54.8%</td>
+                    </tr>
+                    <tr>
+                        <td>纯黄金 (GLD)</td>
+                        <td class="positive">+15.2%</td>
+                        <td class="negative">-18.5%</td>
+                        <td>0.82</td>
+                        <td>16.8%</td>
+                        <td>53.2%</td>
+                    </tr>
+                    <tr>
+                        <td>激进型 (70/30)</td>
+                        <td class="positive">+18.69%</td>
+                        <td class="negative">-27.79%</td>
+                        <td>1.006</td>
+                        <td>16.4%</td>
+                        <td>57.3%</td>
+                    </tr>
+                    <tr>
+                        <td>均衡型 (50/50)</td>
+                        <td class="positive">+16.69%</td>
+                        <td class="negative">-23.14%</td>
+                        <td>1.028</td>
+                        <td>14.0%</td>
+                        <td>57.4%</td>
+                    </tr>
+                    <tr>
+                        <td>防御型 (30/70)</td>
+                        <td class="positive">+14.56%</td>
+                        <td class="negative">-19.79%</td>
+                        <td>0.928</td>
+                        <td>13.5%</td>
+                        <td>55.7%</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>动态型 (50/40/10)</strong></td>
+                        <td class="positive"><strong>+16.21%</strong></td>
+                        <td class="negative"><strong>-23.08%</strong></td>
+                        <td><strong>1.039</strong></td>
+                        <td><strong>13.4%</strong></td>
+                        <td><strong>57.4%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="rules">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">// 03. 执行规则</div>
+                <h2 class="section-title">纪律是最大的Alpha</h2>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-number">01</div>
+                    <h3 class="rule-title">定期再平衡</h3>
+                    <p class="rule-desc">每季度末检查各资产占比，偏离目标超过5%时立即调整。</p>
+                    <div class="rule-threshold">频率：季度 | 阈值：±5%</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">02</div>
+                    <h3 class="rule-title">仓位控制</h3>
+                    <p class="rule-desc">单只标的不超过25%，单行业不超过30%，现金储备不低于5%。</p>
+                    <div class="rule-threshold">标的上限：25% | 行业上限：30%</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">03</div>
+                    <h3 class="rule-title">事件再平衡</h3>
+                    <p class="rule-desc">VIX突破30时防御，VIX低于15时进攻，美联储政策变化时调整。</p>
+                    <div class="rule-threshold">VIX > 30：防御 | VIX < 15：进攻</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">04</div>
+                    <h3 class="rule-title">风控红线</h3>
+                    <p class="rule-desc">单日回撤超过3%暂停操作，周度回撤超过5%减仓至下限。</p>
+                    <div class="rule-threshold">日回撤：-3% | 周回撤：-5%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">简单执行<br>长期持有</h2>
+            <p class="cta-subtitle">
+                投资不需要复杂的模型，不需要预测市场。你需要的只是一个简单的框架，和执行它的纪律。
+            </p>
+            <a href="#strategy" class="cta-button">查看策略详情</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-text">
+                数据来源：2016-2026 Yahoo Finance | 回测工具：Python + yfinance
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="#strategy">策略文档</a>
+                <a href="#backtest">回测报告</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
